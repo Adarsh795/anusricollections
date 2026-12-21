@@ -10,33 +10,239 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FiltersRouteImport } from './routes/_filters'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FiltersMaterialsRouteImport } from './routes/_filters._materials'
+import { Route as FiltersSareesRouteImport } from './routes/_filters.sarees'
+import { Route as BeadsIndexRouteImport } from './routes/beads.index'
+import { Route as BeadsSlugRouteImport } from './routes/beads.$slug'
+import { Route as DressesSlugRouteImport } from './routes/dresses.$slug'
+import { Route as FabricsSlugRouteImport } from './routes/fabrics.$slug'
+import { Route as SareesSlugRouteImport } from './routes/sarees.$slug'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesBeadWorkRouteImport } from './routes/services.bead-work'
+import { Route as ServicesCustomStitchingRouteImport } from './routes/services.custom-stitching'
+import { Route as ServicesMaggamWorkRouteImport } from './routes/services.maggam-work'
+import { Route as FiltersMaterialsDressesRouteImport } from './routes/_filters._materials.dresses'
+import { Route as FiltersMaterialsFabricsRouteImport } from './routes/_filters._materials.fabrics'
+import { Route as FiltersSareesIndexRouteImport } from './routes/_filters.sarees.index'
+import { Route as FiltersMaterialsDressesIndexRouteImport } from './routes/_filters._materials.dresses.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FiltersRoute = FiltersRouteImport.update({
+  id: '/_filters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FiltersMaterialsRoute = FiltersMaterialsRouteImport.update({
+  id: '/_materials',
+  getParentRoute: () => FiltersRoute,
+} as any)
+const FiltersSareesRoute = FiltersSareesRouteImport.update({
+  id: '/sarees',
+  path: '/sarees',
+  getParentRoute: () => FiltersRoute,
+} as any)
+const BeadsIndexRoute = BeadsIndexRouteImport.update({
+  id: '/beads/',
+  path: '/beads/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeadsSlugRoute = BeadsSlugRouteImport.update({
+  id: '/beads/$slug',
+  path: '/beads/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DressesSlugRoute = DressesSlugRouteImport.update({
+  id: '/dresses/$slug',
+  path: '/dresses/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FabricsSlugRoute = FabricsSlugRouteImport.update({
+  id: '/fabrics/$slug',
+  path: '/fabrics/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SareesSlugRoute = SareesSlugRouteImport.update({
+  id: '/sarees/$slug',
+  path: '/sarees/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesBeadWorkRoute = ServicesBeadWorkRouteImport.update({
+  id: '/services/bead-work',
+  path: '/services/bead-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesCustomStitchingRoute = ServicesCustomStitchingRouteImport.update({
+  id: '/services/custom-stitching',
+  path: '/services/custom-stitching',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesMaggamWorkRoute = ServicesMaggamWorkRouteImport.update({
+  id: '/services/maggam-work',
+  path: '/services/maggam-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FiltersMaterialsDressesRoute = FiltersMaterialsDressesRouteImport.update({
+  id: '/dresses',
+  path: '/dresses',
+  getParentRoute: () => FiltersMaterialsRoute,
+} as any)
+const FiltersMaterialsFabricsRoute = FiltersMaterialsFabricsRouteImport.update({
+  id: '/fabrics',
+  path: '/fabrics',
+  getParentRoute: () => FiltersMaterialsRoute,
+} as any)
+const FiltersSareesIndexRoute = FiltersSareesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FiltersSareesRoute,
+} as any)
+const FiltersMaterialsDressesIndexRoute =
+  FiltersMaterialsDressesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => FiltersMaterialsDressesRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/sarees': typeof FiltersSareesRouteWithChildren
+  '/beads/$slug': typeof BeadsSlugRoute
+  '/dresses/$slug': typeof DressesSlugRoute
+  '/fabrics/$slug': typeof FabricsSlugRoute
+  '/sarees/$slug': typeof SareesSlugRoute
+  '/services/bead-work': typeof ServicesBeadWorkRoute
+  '/services/custom-stitching': typeof ServicesCustomStitchingRoute
+  '/services/maggam-work': typeof ServicesMaggamWorkRoute
+  '/beads/': typeof BeadsIndexRoute
+  '/services/': typeof ServicesIndexRoute
+  '/dresses': typeof FiltersMaterialsDressesRouteWithChildren
+  '/fabrics': typeof FiltersMaterialsFabricsRoute
+  '/sarees/': typeof FiltersSareesIndexRoute
+  '/dresses/': typeof FiltersMaterialsDressesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/beads/$slug': typeof BeadsSlugRoute
+  '/dresses/$slug': typeof DressesSlugRoute
+  '/fabrics/$slug': typeof FabricsSlugRoute
+  '/sarees/$slug': typeof SareesSlugRoute
+  '/services/bead-work': typeof ServicesBeadWorkRoute
+  '/services/custom-stitching': typeof ServicesCustomStitchingRoute
+  '/services/maggam-work': typeof ServicesMaggamWorkRoute
+  '/beads': typeof BeadsIndexRoute
+  '/services': typeof ServicesIndexRoute
+  '/fabrics': typeof FiltersMaterialsFabricsRoute
+  '/sarees': typeof FiltersSareesIndexRoute
+  '/dresses': typeof FiltersMaterialsDressesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_filters': typeof FiltersRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/_filters/_materials': typeof FiltersMaterialsRouteWithChildren
+  '/_filters/sarees': typeof FiltersSareesRouteWithChildren
+  '/beads/$slug': typeof BeadsSlugRoute
+  '/dresses/$slug': typeof DressesSlugRoute
+  '/fabrics/$slug': typeof FabricsSlugRoute
+  '/sarees/$slug': typeof SareesSlugRoute
+  '/services/bead-work': typeof ServicesBeadWorkRoute
+  '/services/custom-stitching': typeof ServicesCustomStitchingRoute
+  '/services/maggam-work': typeof ServicesMaggamWorkRoute
+  '/beads/': typeof BeadsIndexRoute
+  '/services/': typeof ServicesIndexRoute
+  '/_filters/_materials/dresses': typeof FiltersMaterialsDressesRouteWithChildren
+  '/_filters/_materials/fabrics': typeof FiltersMaterialsFabricsRoute
+  '/_filters/sarees/': typeof FiltersSareesIndexRoute
+  '/_filters/_materials/dresses/': typeof FiltersMaterialsDressesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/sarees'
+    | '/beads/$slug'
+    | '/dresses/$slug'
+    | '/fabrics/$slug'
+    | '/sarees/$slug'
+    | '/services/bead-work'
+    | '/services/custom-stitching'
+    | '/services/maggam-work'
+    | '/beads/'
+    | '/services/'
+    | '/dresses'
+    | '/fabrics'
+    | '/sarees/'
+    | '/dresses/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contact'
+    | '/beads/$slug'
+    | '/dresses/$slug'
+    | '/fabrics/$slug'
+    | '/sarees/$slug'
+    | '/services/bead-work'
+    | '/services/custom-stitching'
+    | '/services/maggam-work'
+    | '/beads'
+    | '/services'
+    | '/fabrics'
+    | '/sarees'
+    | '/dresses'
+  id:
+    | '__root__'
+    | '/'
+    | '/_filters'
+    | '/contact'
+    | '/_filters/_materials'
+    | '/_filters/sarees'
+    | '/beads/$slug'
+    | '/dresses/$slug'
+    | '/fabrics/$slug'
+    | '/sarees/$slug'
+    | '/services/bead-work'
+    | '/services/custom-stitching'
+    | '/services/maggam-work'
+    | '/beads/'
+    | '/services/'
+    | '/_filters/_materials/dresses'
+    | '/_filters/_materials/fabrics'
+    | '/_filters/sarees/'
+    | '/_filters/_materials/dresses/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FiltersRoute: typeof FiltersRouteWithChildren
+  ContactRoute: typeof ContactRoute
+  BeadsSlugRoute: typeof BeadsSlugRoute
+  DressesSlugRoute: typeof DressesSlugRoute
+  FabricsSlugRoute: typeof FabricsSlugRoute
+  SareesSlugRoute: typeof SareesSlugRoute
+  ServicesBeadWorkRoute: typeof ServicesBeadWorkRoute
+  ServicesCustomStitchingRoute: typeof ServicesCustomStitchingRoute
+  ServicesMaggamWorkRoute: typeof ServicesMaggamWorkRoute
+  BeadsIndexRoute: typeof BeadsIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +254,193 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_filters': {
+      id: '/_filters'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof FiltersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_filters/_materials': {
+      id: '/_filters/_materials'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof FiltersMaterialsRouteImport
+      parentRoute: typeof FiltersRoute
+    }
+    '/_filters/sarees': {
+      id: '/_filters/sarees'
+      path: '/sarees'
+      fullPath: '/sarees'
+      preLoaderRoute: typeof FiltersSareesRouteImport
+      parentRoute: typeof FiltersRoute
+    }
+    '/beads/': {
+      id: '/beads/'
+      path: '/beads'
+      fullPath: '/beads/'
+      preLoaderRoute: typeof BeadsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beads/$slug': {
+      id: '/beads/$slug'
+      path: '/beads/$slug'
+      fullPath: '/beads/$slug'
+      preLoaderRoute: typeof BeadsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dresses/$slug': {
+      id: '/dresses/$slug'
+      path: '/dresses/$slug'
+      fullPath: '/dresses/$slug'
+      preLoaderRoute: typeof DressesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fabrics/$slug': {
+      id: '/fabrics/$slug'
+      path: '/fabrics/$slug'
+      fullPath: '/fabrics/$slug'
+      preLoaderRoute: typeof FabricsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sarees/$slug': {
+      id: '/sarees/$slug'
+      path: '/sarees/$slug'
+      fullPath: '/sarees/$slug'
+      preLoaderRoute: typeof SareesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/bead-work': {
+      id: '/services/bead-work'
+      path: '/services/bead-work'
+      fullPath: '/services/bead-work'
+      preLoaderRoute: typeof ServicesBeadWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/custom-stitching': {
+      id: '/services/custom-stitching'
+      path: '/services/custom-stitching'
+      fullPath: '/services/custom-stitching'
+      preLoaderRoute: typeof ServicesCustomStitchingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/maggam-work': {
+      id: '/services/maggam-work'
+      path: '/services/maggam-work'
+      fullPath: '/services/maggam-work'
+      preLoaderRoute: typeof ServicesMaggamWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_filters/_materials/dresses': {
+      id: '/_filters/_materials/dresses'
+      path: '/dresses'
+      fullPath: '/dresses'
+      preLoaderRoute: typeof FiltersMaterialsDressesRouteImport
+      parentRoute: typeof FiltersMaterialsRoute
+    }
+    '/_filters/_materials/fabrics': {
+      id: '/_filters/_materials/fabrics'
+      path: '/fabrics'
+      fullPath: '/fabrics'
+      preLoaderRoute: typeof FiltersMaterialsFabricsRouteImport
+      parentRoute: typeof FiltersMaterialsRoute
+    }
+    '/_filters/sarees/': {
+      id: '/_filters/sarees/'
+      path: '/'
+      fullPath: '/sarees/'
+      preLoaderRoute: typeof FiltersSareesIndexRouteImport
+      parentRoute: typeof FiltersSareesRoute
+    }
+    '/_filters/_materials/dresses/': {
+      id: '/_filters/_materials/dresses/'
+      path: '/'
+      fullPath: '/dresses/'
+      preLoaderRoute: typeof FiltersMaterialsDressesIndexRouteImport
+      parentRoute: typeof FiltersMaterialsDressesRoute
+    }
   }
 }
 
+interface FiltersMaterialsDressesRouteChildren {
+  FiltersMaterialsDressesIndexRoute: typeof FiltersMaterialsDressesIndexRoute
+}
+
+const FiltersMaterialsDressesRouteChildren: FiltersMaterialsDressesRouteChildren =
+  {
+    FiltersMaterialsDressesIndexRoute: FiltersMaterialsDressesIndexRoute,
+  }
+
+const FiltersMaterialsDressesRouteWithChildren =
+  FiltersMaterialsDressesRoute._addFileChildren(
+    FiltersMaterialsDressesRouteChildren,
+  )
+
+interface FiltersMaterialsRouteChildren {
+  FiltersMaterialsDressesRoute: typeof FiltersMaterialsDressesRouteWithChildren
+  FiltersMaterialsFabricsRoute: typeof FiltersMaterialsFabricsRoute
+}
+
+const FiltersMaterialsRouteChildren: FiltersMaterialsRouteChildren = {
+  FiltersMaterialsDressesRoute: FiltersMaterialsDressesRouteWithChildren,
+  FiltersMaterialsFabricsRoute: FiltersMaterialsFabricsRoute,
+}
+
+const FiltersMaterialsRouteWithChildren =
+  FiltersMaterialsRoute._addFileChildren(FiltersMaterialsRouteChildren)
+
+interface FiltersSareesRouteChildren {
+  FiltersSareesIndexRoute: typeof FiltersSareesIndexRoute
+}
+
+const FiltersSareesRouteChildren: FiltersSareesRouteChildren = {
+  FiltersSareesIndexRoute: FiltersSareesIndexRoute,
+}
+
+const FiltersSareesRouteWithChildren = FiltersSareesRoute._addFileChildren(
+  FiltersSareesRouteChildren,
+)
+
+interface FiltersRouteChildren {
+  FiltersMaterialsRoute: typeof FiltersMaterialsRouteWithChildren
+  FiltersSareesRoute: typeof FiltersSareesRouteWithChildren
+}
+
+const FiltersRouteChildren: FiltersRouteChildren = {
+  FiltersMaterialsRoute: FiltersMaterialsRouteWithChildren,
+  FiltersSareesRoute: FiltersSareesRouteWithChildren,
+}
+
+const FiltersRouteWithChildren =
+  FiltersRoute._addFileChildren(FiltersRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FiltersRoute: FiltersRouteWithChildren,
+  ContactRoute: ContactRoute,
+  BeadsSlugRoute: BeadsSlugRoute,
+  DressesSlugRoute: DressesSlugRoute,
+  FabricsSlugRoute: FabricsSlugRoute,
+  SareesSlugRoute: SareesSlugRoute,
+  ServicesBeadWorkRoute: ServicesBeadWorkRoute,
+  ServicesCustomStitchingRoute: ServicesCustomStitchingRoute,
+  ServicesMaggamWorkRoute: ServicesMaggamWorkRoute,
+  BeadsIndexRoute: BeadsIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
