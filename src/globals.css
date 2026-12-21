@@ -1,0 +1,285 @@
+@import "tailwindcss";
+@source "./";
+@source "../components";
+@source "../features";
+@source "../lib";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-burgundy: #6e263d;
+  --color-ivory: #f7f1e8;
+  --color-gold: #b18a55;
+  --color-muted-rose: #c98f91;
+  --color-espresso: #342522;
+
+  --tracking-eyebrow: 0.12em;
+  --spacing-button: 2.75rem;
+  --spacing-button-lg: 3rem;
+  --spacing-button-x: 1.25rem;
+  --spacing-button-lg-x: 1.5rem;
+  --radius-button: 0.25rem;
+  --radius-button-lg: 0.375rem;
+  --shadow-product: 0 2px 8px rgb(52 37 34 / 8%);
+}
+
+@theme inline {
+  --font-heading: var(--font-playfair-display), Georgia, serif;
+  --font-body: var(--font-montserrat), Arial, sans-serif;
+  --font-sans: var(--font-montserrat), Arial, sans-serif;
+
+  /* Heading sizes interpolate between 384px, 768px, and 1024px. */
+  --text-h1: calc(
+    2.25rem + clamp(0rem, 2.083333vw - 0.5rem, 0.5rem) +
+      clamp(0rem, 3.125vw - 1.5rem, 0.5rem)
+  );
+  --text-h1--line-height: 1.12;
+  --text-h1--font-weight: 600;
+  --text-h2: calc(
+    1.875rem + clamp(0rem, 1.041667vw - 0.25rem, 0.25rem) +
+      clamp(0rem, 2.34375vw - 1.125rem, 0.375rem)
+  );
+  --text-h2--line-height: 1.18;
+  --text-h2--font-weight: 600;
+  --text-h3: calc(
+    1.5rem + clamp(0rem, 0.78125vw - 0.1875rem, 0.1875rem) +
+      clamp(0rem, 1.171875vw - 0.5625rem, 0.1875rem)
+  );
+  --text-h3--line-height: 1.2;
+  --text-h3--font-weight: 600;
+  --text-h4: calc(
+    1.125rem + clamp(0rem, 0.520833vw - 0.125rem, 0.125rem) +
+      clamp(0rem, 0.78125vw - 0.375rem, 0.125rem)
+  );
+  --text-h4--line-height: 1.3;
+  --text-h4--font-weight: 600;
+  --text-h5: 1.125rem;
+  --text-h5--line-height: 1.35;
+  --text-h5--font-weight: 600;
+  --text-h6: 1rem;
+  --text-h6--line-height: 1.4;
+  --text-h6--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.65;
+  --text-body-lg--font-weight: 400;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--font-weight: 400;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.45;
+  --text-caption--font-weight: 400;
+  --text-nav: 0.875rem;
+  --text-nav--line-height: 1.4;
+  --text-nav--font-weight: 500;
+  --text-button: 0.875rem;
+  --text-button--line-height: 1;
+  --text-button--font-weight: 600;
+
+  --spacing-gutter: clamp(1rem, 4vw, 3rem);
+  --spacing-section: clamp(3rem, 8vw, 6rem);
+  --spacing-stack: clamp(1rem, 3vw, 2rem);
+
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-disabled: var(--primary-disabled);
+  --color-primary-disabled-foreground: var(--primary-disabled-foreground);
+  --color-button-secondary-foreground: var(--button-secondary-foreground);
+  --color-button-secondary-border: var(--button-secondary-border);
+  --color-button-secondary-hover: var(--button-secondary-hover);
+  --color-button-secondary-hover-foreground: var(
+    --button-secondary-hover-foreground
+  );
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-input-surface: var(--input-surface);
+  --color-surface: var(--card);
+  --color-surface-elevated: var(--popover);
+  --color-text-primary: var(--foreground);
+  --color-text-secondary: var(--muted-foreground);
+  --color-surface-accent: var(--muted);
+  --color-input-focus: var(--color-gold);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #f7f1e8;
+  --foreground: #342522;
+  --card: #fffcf7;
+  --popover: #ffffff;
+  --muted-foreground: #6d5b55;
+  --border: #e4d6c5;
+  --muted: #f0e4d8;
+  --primary: #6e263d;
+  --primary-foreground: #ffffff;
+  --primary-hover: #542033;
+  --primary-active: #431929;
+  --ring: #b18a55;
+  --primary-disabled: #d8c5c8;
+  --primary-disabled-foreground: #78666a;
+  --button-secondary-foreground: #6e263d;
+  --button-secondary-border: #6e263d;
+  --button-secondary-hover: #f0e4e8;
+  --button-secondary-hover-foreground: #542033;
+  --link: #6e263d;
+  --link-hover: #542033;
+  --input-surface: #fffcf7;
+  --input: #cdbba9;
+  --destructive: oklch(0.577 0.245 27.325);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #21191b;
+  --foreground: #f7f1e8;
+  --card: #2d2326;
+  --popover: #382b2f;
+  --muted-foreground: #d2c3b9;
+  --border: #554148;
+  --muted: #463238;
+  --primary: #b77a8d;
+  --primary-foreground: #21191b;
+  --primary-hover: #c98f9f;
+  --primary-active: #a9687c;
+  --ring: #d0ac78;
+  --primary-disabled: #554148;
+  --primary-disabled-foreground: #b9a9aa;
+  --button-secondary-foreground: #f0d9df;
+  --button-secondary-border: #b77a8d;
+  --button-secondary-hover: #463238;
+  --button-secondary-hover-foreground: #ffffff;
+  --link: #e5b9c5;
+  --link-hover: #ffffff;
+  --input-surface: #382b2f;
+  --input: #554148;
+  --destructive: oklch(0.704 0.191 22.216);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+}
+
+:root,
+.dark,
+[data-theme="dark"] {
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/* Design-system heading classes also work on elements with a different semantic rank. */
+@utility type-h1 {
+  @apply font-heading text-h1;
+}
+
+@utility type-h2 {
+  @apply font-heading text-h2;
+}
+
+@utility type-h3 {
+  @apply font-heading text-h3;
+}
+
+@utility type-h4 {
+  @apply font-body text-h4;
+}
+
+@utility type-h5 {
+  @apply font-body text-h5;
+}
+
+@utility type-h6 {
+  @apply font-body text-h6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground text-body;
+  }
+  h1 {
+    @apply type-h1;
+  }
+  h2 {
+    @apply type-h2;
+  }
+  h3 {
+    @apply type-h3;
+  }
+  h4 {
+    @apply type-h4;
+  }
+  h5 {
+    @apply type-h5;
+  }
+  h6 {
+    @apply type-h6;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}
+
+:root { --font-playfair-display: "Playfair Display Variable"; --font-montserrat: "Montserrat Variable"; }
