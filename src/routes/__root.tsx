@@ -1,29 +1,26 @@
-import { Outlet, createRootRoute } from '@tanstack/react-router'
-
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { TanStackDevtools } from '@tanstack/react-devtools'
-
-import '../styles.css'
-
-export const Route = createRootRoute({
-  component: RootComponent,
-})
-
-function RootComponent() {
+import { lazy, Suspense } from "react";
+import { createRootRoute, HeadContent, Outlet } from "@tanstack/react-router";
+import { CartDrawer } from "@/features/cart/components/cart-items";
+import { Footer } from "@/components/footer";
+import { Navbar } from "@/components/navbar/navbar";
+import Container from "@/components/container";
+const Devtools = import.meta.env.DEV ? lazy(() => import("../devtools")) : null;
+export const Route = createRootRoute({ component: Layout });
+function Layout() {
   return (
     <>
-      <Outlet />
-      <TanStackDevtools
-        config={{
-          position: 'bottom-right',
-        }}
-        plugins={[
-          {
-            name: 'TanStack Router',
-            render: <TanStackRouterDevtoolsPanel />,
-          },
-        ]}
-      />
+      <HeadContent />
+      <Container>
+        <Navbar />
+        <Outlet />
+        <Footer />
+        <CartDrawer />
+      </Container>
+      {Devtools && (
+        <Suspense fallback={null}>
+          <Devtools />
+        </Suspense>
+      )}
     </>
-  )
+  );
 }
