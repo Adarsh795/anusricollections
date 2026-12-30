@@ -1,0 +1,1 @@
+import{Xn as e,n as t,rr as n}from"./index-C5sjD28S.js";import{t as r}from"./filtered-catalog-BF12zTj_.js";var i=n();function a(){let n=e(`/_filters`).useLoaderData(),a=e(`/_filters/sarees`).useLoaderData(),o=t.useLoaderData();return i.jsx(r,{data:o,terms:{colors:n,sarees:a},collection:`sarees`})}export{a as component};

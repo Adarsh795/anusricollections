@@ -1,0 +1,1 @@
+import{rr as e}from"./index-C5sjD28S.js";var t=e();function n(){return t.jsxs(`main`,{className:`mx-auto w-full max-w-5xl flex-1 px-gutter py-section`,children:[t.jsx(`h1`,{children:`Bead Work & Customization`}),t.jsx(`p`,{className:`mt-4 text-text-secondary`,children:`This page is coming soon.`})]})}export{n as component};

@@ -1,0 +1,1 @@
+import{t as e}from"./product-page-bitfEEbq.js";import{rr as t,s as n}from"./index-C5sjD28S.js";var r=t();function i(){return r.jsx(e,{...n.useLoaderData()})}export{i as component};
