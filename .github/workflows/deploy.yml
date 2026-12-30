@@ -1,0 +1,91 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hostinger-production
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate public settings and build
+        env:
+          VITE_WORDPRESS_API_URL: ${{ vars.VITE_WORDPRESS_API_URL }}
+          VITE_WP_SAREES_ENDPOINT: ${{ vars.VITE_WP_SAREES_ENDPOINT }}
+          VITE_WP_SAREE_CATEGORIES_ENDPOINT: ${{ vars.VITE_WP_SAREE_CATEGORIES_ENDPOINT }}
+          VITE_WP_COLORS_ENDPOINT: ${{ vars.VITE_WP_COLORS_ENDPOINT }}
+          VITE_WP_MEDIA_ENDPOINT: ${{ vars.VITE_WP_MEDIA_ENDPOINT }}
+          VITE_WP_DRESSES_ENDPOINT: ${{ vars.VITE_WP_DRESSES_ENDPOINT }}
+          VITE_WP_DRESS_CATEGORIES_ENDPOINT: ${{ vars.VITE_WP_DRESS_CATEGORIES_ENDPOINT }}
+          VITE_WP_FABRICS_ENDPOINT: ${{ vars.VITE_WP_FABRICS_ENDPOINT }}
+          VITE_WP_BEADS_ENDPOINT: ${{ vars.VITE_WP_BEADS_ENDPOINT }}
+          VITE_WP_MATERIALS_ENDPOINT: ${{ vars.VITE_WP_MATERIALS_ENDPOINT }}
+          VITE_GOOGLE_MAPS_EMBED_URL: ${{ vars.VITE_GOOGLE_MAPS_EMBED_URL }}
+          VITE_STOREFRONT_URL: ${{ vars.VITE_STOREFRONT_URL }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          for (const [key, value] of Object.entries(process.env)) {
+            if (!key.startsWith('VITE_') || key === 'VITE_GOOGLE_MAPS_EMBED_URL') continue;
+            if (!value.trim()) throw new Error('Missing repository variable ' + key);
+            if (key.endsWith('_ENDPOINT') && !/^[a-zA-Z0-9_-]+$/.test(value)) {
+              throw new Error('Invalid endpoint slug in ' + key);
+            }
+            if (key.endsWith('_URL')) {
+              const url = URL.parse(value);
+              if (!url || !/^https?:\/\//i.test(value) || url.username || url.password || url.search || url.hash) {
+                throw new Error('Invalid public URL in ' + key);
+              }
+            }
+          }
+          NODE
+          npm run build
+
+      - name: Verify production files
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          test -d dist/assets
+          test -s dist/.htaccess
+          if grep -q '/src/main.tsx' dist/index.html; then
+            echo "::error::Development entry point found in production HTML"
+            exit 1
+          fi
+
+      - name: Publish only the contents of dist to deploy
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -f -- dist
+          tree=$(git write-tree --prefix=dist/)
+          parent=()
+          if git show-ref --verify --quiet refs/remotes/origin/deploy; then
+            parent=(-p "$(git rev-parse refs/remotes/origin/deploy)")
+          fi
+
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Deploy production build from $GITHUB_SHA")
+          git push origin "$commit:refs/heads/deploy"
